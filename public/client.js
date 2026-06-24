@@ -123,6 +123,7 @@ function drawScene(player) {
 function drawBullets(player) {
   const width = canvas.width;
   const height = canvas.height;
+  const fixedY = height * 0.55;
   gameState.bullets.forEach(bullet => {
     const dx = bullet.x - player.x;
     const dy = bullet.y - player.y;
@@ -134,10 +135,9 @@ function drawBullets(player) {
 
     const size = Math.max(4, 120 / distance);
     const screenX = ((normalizedAngle + fov / 2) / fov) * width;
-    const screenY = height / 2 + (distance * 6);
     ctx.fillStyle = '#ff8855';
     ctx.beginPath();
-    ctx.arc(screenX, screenY, size / 2, 0, Math.PI * 2);
+    ctx.arc(screenX, fixedY, size / 2, 0, Math.PI * 2);
     ctx.fill();
   });
 }
@@ -145,6 +145,7 @@ function drawBullets(player) {
 function drawPlayers(player) {
   const width = canvas.width;
   const height = canvas.height;
+  const fixedY = height * 0.55;
   gameState.players.forEach(p => {
     if (p.id === selfId || !p.alive) return;
     const dx = p.x - player.x;
@@ -157,12 +158,11 @@ function drawPlayers(player) {
 
     const size = Math.max(12, 160 / distance);
     const screenX = ((normalizedAngle + fov / 2) / fov) * width;
-    const screenY = height / 2 + (distance * 7);
     ctx.fillStyle = '#d22';
-    ctx.fillRect(screenX - size / 2, screenY - size, size, size * 1.2);
+    ctx.fillRect(screenX - size / 2, fixedY - size, size, size * 1.2);
     ctx.strokeStyle = '#ff6666';
     ctx.lineWidth = 2;
-    ctx.strokeRect(screenX - size / 2, screenY - size, size, size * 1.2);
+    ctx.strokeRect(screenX - size / 2, fixedY - size, size, size * 1.2);
   });
 }
 
@@ -207,7 +207,7 @@ function isVisiblePoint(player, point) {
 function drawAmmoPickups(player) {
   const width = canvas.width;
   const height = canvas.height;
-  const fixedY = height * 0.6;
+  const fixedY = height * 0.55;
   gameState.ammoPickups.forEach(ammo => {
     const dx = ammo.x - player.x;
     const dy = ammo.y - player.y;

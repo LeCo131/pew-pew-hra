@@ -64,10 +64,23 @@ function spawnAmmoPickup() {
   }
 }
 
+function pickSpawnPosition() {
+  const openCells = [];
+  for (let y = 1; y < worldMap.length - 1; y++) {
+    for (let x = 1; x < worldMap[y].length - 1; x++) {
+      if (worldMap[y][x] === 0) {
+        openCells.push({ x: x + 0.5, y: y + 0.5 });
+      }
+    }
+  }
+  return openCells[Math.floor(Math.random() * openCells.length)];
+}
+
 function spawnPlayer() {
+  const pos = pickSpawnPosition();
   return {
-    x: 2 + Math.random() * 10,
-    y: 2 + Math.random() * 10,
+    x: pos.x,
+    y: pos.y,
     angle: 0,
     forward: 0,
     turn: 0,
@@ -81,8 +94,9 @@ function spawnPlayer() {
 }
 
 function resetPlayer(player) {
-  player.x = 2 + Math.random() * 10;
-  player.y = 2 + Math.random() * 10;
+  const pos = pickSpawnPosition();
+  player.x = pos.x;
+  player.y = pos.y;
   player.angle = 0;
   player.health = 100;
   player.ammo = 12;
