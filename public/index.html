@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiplayer FPS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <canvas id="view" width="720" height="400"></canvas>
+    <div class="hud">
+      <div class="title">Multiplayer FPS</div>
+      <div class="instructions">
+        <p>Arrow up/down = dopredu/dozadu</p>
+        <p>Arrow left/right = otáčanie</p>
+        <p>Space = strieľať</p>
+      </div>
+      <div class="status" id="status">Pripájanie...</div>
+      <div class="scoreboard" id="scoreboard"></div>
+    </div>
+  </div>
+  <script src="client.js"></script>
+</body>
+</html>

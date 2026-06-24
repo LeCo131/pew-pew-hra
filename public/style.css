@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  background: #101010;
+  color: #f0f0f0;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #080808;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.game-shell {
+  display: grid;
+  grid-template-columns: 720px 240px;
+  gap: 16px;
+  max-width: 980px;
+  width: 100%;
+}
+canvas {
+  width: 100%;
+  border: 2px solid #444;
+  background: #111;
+}
+.hud {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid #444;
+  background: rgba(10, 10, 10, 0.92);
+}
+.title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.instructions p,
+.status,
+.scoreboard {
+  margin-top: 10px;
+}
+.instructions p {
+  line-height: 1.5;
+}
+.status {
+  padding: 10px;
+  border: 1px solid #333;
+  background: #121212;
+}
+.scoreboard {
+  padding: 10px;
+  border: 1px solid #333;
+  min-height: 120px;
+  background: #121212;
+  overflow-y: auto;
+}
+.scoreboard strong {
+  display: inline-block;
+  margin-right: 6px;
+}
