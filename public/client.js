@@ -142,6 +142,30 @@ function drawBullets(player) {
   });
 }
 
+function drawPlayers(player) {
+  const width = canvas.width;
+  const height = canvas.height;
+  gameState.players.forEach(p => {
+    if (p.id === selfId || !p.alive) return;
+    const dx = p.x - player.x;
+    const dy = p.y - player.y;
+    const distance = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx) - player.angle;
+    const normalizedAngle = ((angle + Math.PI) % (Math.PI * 2)) - Math.PI;
+    if (Math.abs(normalizedAngle) > fov / 2) return;
+    if (!isVisiblePoint(player, p)) return;
+
+    const size = Math.max(12, 160 / distance);
+    const screenX = ((normalizedAngle + fov / 2) / fov) * width;
+    const screenY = height / 2 + (distance * 7);
+    ctx.fillStyle = '#d22';
+    ctx.fillRect(screenX - size / 2, screenY - size, size, size * 1.2);
+    ctx.strokeStyle = '#ff6666';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(screenX - size / 2, screenY - size, size, size * 1.2);
+  });
+}
+
 function renderAmmoHUD(player) {
   const hudText = `Ammunícia: ${player.ammo}`;
   ctx.save();
@@ -231,6 +255,7 @@ function draw() {
   }
 
   drawScene(player);
+  drawPlayers(player);
   drawAmmoPickups(player);
   drawBullets(player);
   renderAmmoHUD(player);
